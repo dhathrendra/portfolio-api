@@ -3,6 +3,12 @@ const cors = require("cors");
 const app = express();
 
 app.use(cors());
+app.get("/", (req, res) => {
+  res.json({
+    message: "Dhath's Portfolio API is live!",
+    endpoints: ["/api/about", "/api/education", "/api/experience"],
+  });
+});
 app.use(express.json());
 
 const data = {
